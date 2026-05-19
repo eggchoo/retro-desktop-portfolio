@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xinyu's Desktop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="desktop">
+
+    <!-- Desktop icons -->
+    <div class="icon-grid">
+      <button class="desktop-icon" data-window="about">
+        <div class="icon-img icon-user"></div>
+        <span class="icon-label">About Me</span>
+      </button>
+
+      <button class="desktop-icon" data-window="pet">
+        <div class="icon-img icon-pet"></div>
+        <span class="icon-label">My 主子</span>
+      </button>
+
+      <button class="desktop-icon" data-window="notepad">
+        <div class="icon-img icon-notepad"></div>
+        <span class="icon-label">Notepad</span>
+      </button>
+
+      <button class="desktop-icon" data-window="trash">
+        <div class="icon-img icon-trash"></div>
+        <span class="icon-label">Recycle Bin</span>
+      </button>
+    </div>
+
+    <!-- Window templates (hidden by default, cloned on open) -->
+    <template id="window-about">
+      <article class="window" data-app="about" style="left:120px; top:80px; width:380px;">
+        <header class="title-bar">
+          <span class="title-text">About Me</span>
+          <div class="title-controls">
+            <button class="ctrl-btn" data-action="minimize">_</button>
+            <button class="ctrl-btn" data-action="maximize">▢</button>
+            <button class="ctrl-btn close" data-action="close">×</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <p>Hi, I'm <strong>Xinyu</strong> 👋</p>
+          <p>Researcher · vibecoder · twin-study enjoyer.</p>
+          <p>This site is under construction — the playful bits come first, real portfolio windows later.</p>
+          <p style="margin-top:1em;">
+            <a href="https://github.com/eggchoo" target="_blank">GitHub</a> ·
+            <a href="mailto:08042.echo@gmail.com">email</a>
+          </p>
+        </div>
+      </article>
+    </template>
+
+    <template id="window-pet">
+      <article class="window" data-app="pet" style="left:200px; top:130px; width:340px;">
+        <header class="title-bar">
+          <span class="title-text">My 主子</span>
+          <div class="title-controls">
+            <button class="ctrl-btn" data-action="minimize">_</button>
+            <button class="ctrl-btn" data-action="maximize">▢</button>
+            <button class="ctrl-btn close" data-action="close">×</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <div class="pet-gallery">
+            <div class="pet-slot">photo 1</div>
+            <div class="pet-slot">photo 2</div>
+            <div class="pet-slot">photo 3</div>
+            <div class="pet-slot">photo 4</div>
+          </div>
+          <p style="margin-top:0.8em; font-size:11px; color:#444;">
+            drop pet pics into <code>/assets/pet/</code> and they'll show up here.
+          </p>
+        </div>
+      </article>
+    </template>
+
+    <template id="window-notepad">
+      <article class="window" data-app="notepad" style="left:260px; top:100px; width:400px;">
+        <header class="title-bar">
+          <span class="title-text">Untitled - Notepad</span>
+          <div class="title-controls">
+            <button class="ctrl-btn" data-action="minimize">_</button>
+            <button class="ctrl-btn" data-action="maximize">▢</button>
+            <button class="ctrl-btn close" data-action="close">×</button>
+          </div>
+        </header>
+        <div class="window-body notepad-body">
+          <textarea spellcheck="false" placeholder="type something..."></textarea>
+        </div>
+      </article>
+    </template>
+
+    <template id="window-trash">
+      <article class="window" data-app="trash" style="left:300px; top:160px; width:320px;">
+        <header class="title-bar">
+          <span class="title-text">Recycle Bin</span>
+          <div class="title-controls">
+            <button class="ctrl-btn" data-action="minimize">_</button>
+            <button class="ctrl-btn" data-action="maximize">▢</button>
+            <button class="ctrl-btn close" data-action="close">×</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <p style="text-align:center; padding:1.5em 0;">(empty)</p>
+        </div>
+      </article>
+    </template>
+
+    <!-- Taskbar -->
+    <footer id="taskbar">
+      <button id="start-button">
+        <span class="start-logo">🪟</span>
+        <span>start</span>
+      </button>
+      <div id="taskbar-apps"></div>
+      <div id="taskbar-tray">
+        <span id="clock">--:--</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
